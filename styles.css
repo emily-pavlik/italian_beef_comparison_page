@@ -26,10 +26,149 @@ body {
    MAIN PAGE LAYOUT
 ========================================== */
 
-main {
+.page {
   width: min(100% - 36px, 1000px);
   margin: 0 auto;
   padding: 20px 0 10px;
+}
+
+.comparison {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+
+/* ==========================================
+   IMAGE LABELS
+========================================== */
+
+.comparison-labels {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+  color: #29271f;
+}
+
+
+/* ==========================================
+   IMAGE COMPARISON CONTAINER
+========================================== */
+
+.comparison-container {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #aec7dc;
+  isolation: isolate;
+}
+
+
+/* Comparison images */
+
+.comparison-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+
+/* Base image: Chicago Italian beef */
+
+.comparison-base-image {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+
+/* Overlay image: Bollito misto */
+
+.image-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  clip-path: inset(0 50% 0 0);
+  overflow: hidden;
+}
+
+.image-overlay .comparison-image {
+  width: 100%;
+  max-width: none;
+}
+
+
+/* ==========================================
+   SLIDER DIVIDER
+========================================== */
+
+.slider-divider {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 3px;
+  background: white;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+
+/* Circular slider handle */
+
+.slider-handle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  border: 2px solid white;
+  border-radius: 50%;
+  background: #fff;
+  color: #29271f;
+  font-size: 23px;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 2px 8px #0002;
+}
+
+
+/* ==========================================
+   INVISIBLE SLIDER CONTROL
+========================================== */
+
+.comparison-slider {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+
+
+/* ==========================================
+   DRAG INSTRUCTION
+========================================== */
+
+.instruction {
+  margin: 15px 0 0;
+  color: #6a665c;
+  font-size: 13px;
+  text-align: center;
 }
 
 
@@ -67,138 +206,7 @@ main {
 }
 
 
-/* ==========================================
-   IMAGE COMPARISON LABELS
-========================================== */
-
-.comparison-labels {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  max-width: 600px;
-  margin: 20px auto 12px;
-  font-size: 12px;
-  font-weight: bold;
-  letter-spacing: 1.5px;
-  color: #29271f;
-}
-
-
-/* ==========================================
-   IMAGE COMPARISON CONTAINER
-========================================== */
-
-.comparison-container {
-  position: relative;
-  width: 100%;
-  max-width: 600px;
-  margin: 0 auto;
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-  border-radius: 8px;
-  background: #aec7dc;
-  isolation: isolate;
-}
-
-
-/* Both comparison images */
-
-.comparison-container img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-
-/* Base image: Chicago Italian beef */
-
-.comparison-base-image {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-}
-
-
-/* Overlay image: Italian meat traditions */
-
-.image-overlay {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  width: 100%;
-  height: 100%;
-  clip-path: inset(0 50% 0 0);
-  overflow: hidden;
-}
-
-.image-overlay img {
-  display: block;
-  width: 100%;
-  max-width: none;
-  height: 100%;
-  object-fit: cover;
-}
-
-
-/* ==========================================
-   SLIDER DIVIDER
-========================================== */
-
-.slider-divider {
-  position: absolute;
-  z-index: 3;
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  width: 3px;
-  background: white;
-  transform: translateX(-50%);
-  pointer-events: none;
-}
-
-
-/* Circular slider handle */
-
-.slider-divider::after {
-  content: "↔";
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  display: grid;
-  width: 46px;
-  height: 46px;
-  place-items: center;
-  border: 2px solid white;
-  border-radius: 50%;
-  background: #fff;
-  color: #29271f;
-  font-size: 23px;
-  transform: translate(-50%, -50%);
-  box-shadow: 0 2px 8px #0002;
-}
-
-
-/* ==========================================
-   INVISIBLE SLIDER CONTROL
-========================================== */
-
-.comparison-slider {
-  position: absolute;
-  inset: 0;
-  z-index: 4;
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  opacity: 0;
-  cursor: ew-resize;
-  touch-action: pan-y;
-}
-
-
-/* ==========================================
-   BACK LINK
-========================================== */
+/* Links */
 
 .comparison-copy a {
   color: #465f78;
@@ -217,7 +225,7 @@ main {
 
 @media (max-width: 600px) {
 
-  main {
+  .page {
     padding-top: 20px;
   }
 
