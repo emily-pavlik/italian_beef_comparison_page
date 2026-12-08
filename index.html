@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="comparison-css-additions.css">
+</head>
+
+<body>
+  <main>
+
+    <div class="comparison-labels">
+      <span>BOLLITO MISTO</span>
+      <span>ITALIAN BEEF</span>
+    </div>
+
+    <div class="comparison-container" aria-label="Interactive before-and-after food image comparison">
+
+      <!-- Chicago Italian Beef: 39.png -->
+      <img
+        class="comparison-base-image"
+        src="images/39.png"
+        alt="Chicago-style Italian beef"
+      >
+
+      <!-- Italian Meat Traditions: 40.png -->
+      <div class="image-overlay">
+        <img
+          src="images/40.png"
+          alt="Italian meat traditions"
+        >
+      </div>
+
+      <div class="slider-divider" aria-hidden="true"></div>
+
+      <input
+        class="comparison-slider"
+        type="range"
+        min="0"
+        max="100"
+        value="50"
+        aria-label="Drag to compare the two dishes"
+      >
+
+    </div>
+
+  </main>
+
+  <script src="comparison.js"></script>
+</body>
+</html>

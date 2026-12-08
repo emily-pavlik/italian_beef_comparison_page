@@ -1,0 +1,245 @@
+
+/* ==========================================
+   GENERAL STYLING
+========================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 0;
+}
+
+body {
+  background: #aec7dc;
+  color: #29271f;
+  font-family: Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+}
+
+
+/* ==========================================
+   MAIN PAGE LAYOUT
+========================================== */
+
+main {
+  width: min(100% - 36px, 1000px);
+  margin: 0 auto;
+  padding: 20px 0 10px;
+}
+
+
+/* ==========================================
+   INTRODUCTION AND DESCRIPTION
+========================================== */
+
+.comparison-copy {
+  max-width: 600px;
+  margin: 0 auto;
+  color: #29271f;
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.5;
+}
+
+.comparison-copy p {
+  margin: 12px 0;
+  font-size: 14px;
+  font-weight: normal;
+}
+
+.comparison-copy h1 {
+  margin: 10px 0;
+  font-size: 30px;
+  font-weight: bold;
+  line-height: 1.2;
+  color: #29271f;
+}
+
+.comparison-copy h2 {
+  margin: 25px 0 10px;
+  font-size: 18px;
+  font-weight: bold;
+  color: #29271f;
+}
+
+
+/* ==========================================
+   IMAGE COMPARISON LABELS
+========================================== */
+
+.comparison-labels {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  max-width: 600px;
+  margin: 20px auto 12px;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+  color: #29271f;
+}
+
+
+/* ==========================================
+   IMAGE COMPARISON CONTAINER
+========================================== */
+
+.comparison-container {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #aec7dc;
+  isolation: isolate;
+}
+
+
+/* Both comparison images */
+
+.comparison-container img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+
+/* Base image: Chicago Italian beef */
+
+.comparison-base-image {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+
+/* Overlay image: Italian meat traditions */
+
+.image-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  clip-path: inset(0 50% 0 0);
+  overflow: hidden;
+}
+
+.image-overlay img {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+}
+
+
+/* ==========================================
+   SLIDER DIVIDER
+========================================== */
+
+.slider-divider {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 3px;
+  background: white;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+
+/* Circular slider handle */
+
+.slider-divider::after {
+  content: "↔";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  border: 2px solid white;
+  border-radius: 50%;
+  background: #fff;
+  color: #29271f;
+  font-size: 23px;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 2px 8px #0002;
+}
+
+
+/* ==========================================
+   INVISIBLE SLIDER CONTROL
+========================================== */
+
+.comparison-slider {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+
+
+/* ==========================================
+   BACK LINK
+========================================== */
+
+.comparison-copy a {
+  color: #465f78;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.comparison-copy a:hover {
+  color: #29271f;
+}
+
+
+/* ==========================================
+   MOBILE RESPONSIVE STYLING
+========================================== */
+
+@media (max-width: 600px) {
+
+  main {
+    padding-top: 20px;
+  }
+
+  .comparison-container {
+    aspect-ratio: 3 / 4;
+  }
+
+  .comparison-labels {
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+
+  .comparison-copy h1 {
+    font-size: 24px;
+  }
+
+  .comparison-copy h2 {
+    font-size: 16px;
+  }
+
+  .comparison-copy p {
+    font-size: 13px;
+  }
+
+}
