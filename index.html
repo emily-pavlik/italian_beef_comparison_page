@@ -4,55 +4,67 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Bollito Misto vs. Chicago Italian Beef</title>
+
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="comparison-css-additions.css">
+
+  <script src="comparison.js" defer></script>
 </head>
 
 <body>
-  <main>
 
-    <div class="comparison-labels">
-      <span>BOLLITO MISTO</span>
-      <span>ITALIAN BEEF</span>
-    </div>
+  <main class="page">
 
-    <div class="comparison-container" aria-label="Interactive before-and-after food image comparison">
+    <section class="comparison">
 
-      <!-- Chicago Italian Beef: 39.png -->
-      <img
-        class="comparison-base-image"
-        src="images/39.png"
-        alt="Chicago-style Italian beef"
-      >
-
-      <!-- Italian Meat Traditions: 40.png -->
-      <div class="image-overlay">
-        <img
-          src="images/40.png"
-          alt="Italian meat traditions"
-        >
+      <div class="comparison-labels">
+        <span>BOLLITO MISTO</span>
+        <span>ITALIAN BEEF</span>
       </div>
 
-      <div class="slider-divider" aria-hidden="true"></div>
+      <div class="comparison-container" id="comparison">
 
-      <input
-        class="comparison-slider"
-        type="range"
-        min="0"
-        max="100"
-        value="50"
-        aria-label="Drag to compare the two dishes"
-      >
+        <!-- Chicago Italian Beef -->
+        <img
+          class="comparison-image"
+          src="images/39.png"
+          alt="Chicago-style Italian beef"
+        >
+
+        <!-- Italian Meat Tradition: Bollito Misto -->
+        <div class="image-overlay" id="image-overlay">
+          <img
+            class="comparison-image"
+            src="images/40.png"
+            alt="Italian bollito misto"
+          >
+        </div>
+
+        <!-- Slider Divider and Handle -->
+        <div class="slider-divider" id="slider-divider">
+          <span class="slider-handle" aria-hidden="true">↔</span>
+        </div>
+
+        <!-- Drag Control -->
+        <input
+          type="range"
+          id="comparison-slider"
+          class="comparison-slider"
+          min="0"
+          max="100"
+          value="50"
+          aria-label="Compare bollito misto and Chicago Italian beef"
+        >
 
       </div>
 
       <p class="instruction">← Drag to compare →</p>
 
     </section>
-  </main>
 
   </main>
 
-  <script src="comparison.js"></script>
 </body>
 </html>
